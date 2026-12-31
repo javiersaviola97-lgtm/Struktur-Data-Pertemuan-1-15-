@@ -63,6 +63,7 @@
     .topic-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
     .topic-btn .num { font-size: 12px; color: var(--muted); font-weight: 700; }
     .topic-btn .title { font-size: 1.05rem; font-weight: 700; margin-top: 4px; }
+    .topic-btn .meta { font-size: 0.82rem; color: var(--accent); margin-top: 6px; }
     section { margin-top: 26px; }
     h2 { margin: 0 0 12px; font-size: 1.3rem; }
     h3 { margin: 16px 0 6px; font-size: 1rem; color: var(--accent); }
@@ -120,13 +121,13 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: min(780px, 100%); max-height: 88vh; overflow: auto;
+      width: min(800px, 100%); max-height: 88vh; overflow: auto;
       background: var(--panel); border: 1px solid var(--border);
       border-radius: 16px; padding: 22px;
     }
     .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .muted { color: var(--muted); font-size: 0.94rem; }
-    .trace-box {
+    .info-box {
       background: rgba(56, 189, 248, 0.08);
       border: 1px solid rgba(56, 189, 248, 0.3);
       border-radius: 10px;
@@ -134,6 +135,13 @@
       margin-top: 8px;
       font-size: 0.92rem;
     }
+    .meta-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .meta-list li { margin: 4px 0; }
   </style>
 </head>
 <body>
@@ -162,7 +170,7 @@
     </div>
 
     <section id="daftar-materi">
-      <h2>Daftar Materi (Klik untuk Penjelasan, Program, Pengerjaan &amp; Soal)</h2>
+      <h2>Daftar Materi (Klik untuk Penjelasan, Keterangan Lanjutan, Program, Pengerjaan &amp; Soal)</h2>
       <div class="topic-grid" id="topic-grid"></div>
     </section>
 
@@ -219,10 +227,12 @@
       </div>
       <h3>Penjelasan Singkat</h3>
       <p id="modal-summary" class="muted" style="margin:0;"></p>
+      <h3>Keterangan Lanjutan</h3>
+      <ul id="modal-notes" class="meta-list"></ul>
       <h3>Program (Python)</h3>
       <pre id="modal-code"></pre>
       <h3>Pengerjaan / Trace</h3>
-      <div id="modal-trace" class="trace-box"></div>
+      <div id="modal-trace" class="info-box"></div>
       <h3>Soal Mudah</h3>
       <div id="modal-quiz"></div>
     </div>
@@ -239,7 +249,13 @@
     const MATERI = [
       {
         id: 1, color: "#6366f1", title: "Stack, Antrian, dan Double Antrian",
+        complexity: "Push/Pop/Enqueue/Dequeue: O(1)",
         summary: "Stack bersifat LIFO (push/pop di top). Queue bersifat FIFO (enqueue di rear, dequeue di front). Deque mendukung operasi di kedua ujung.",
+        notes: [
+          "Kompleksitas: O(1) amortis untuk operasi di ujung dengan collections.deque (hindari list.pop(0) yang O(n)).",
+          "Kelebihan & keterbatasan: sangat cepat untuk antrean/riwayat, namun tidak ideal untuk akses acak indeks tengah.",
+          "Penerapan nyata: fitur Undo/Redo, call stack rekursi, antrean cetak (printer queue), sliding window."
+        ],
         code: `from collections import deque\n\nstack = []\nstack.append("A"); stack.append("B")\npop_stack = stack.pop()  # "B"\n\nqueue = deque(["1", "2"])\npop_queue = queue.popleft()  # "1"\n\ndq = deque(["X"])\ndq.appendleft("Y"); dq.append("Z")\nprint(stack, pop_stack, list(queue), pop_queue, list(dq))`,
         trace: "Stack menjadi ['A','B'], pop() mengambil 'B'. Queue mengeluarkan '1' (FIFO). Deque menjadi ['Y','X','Z'].",
         q: "Jika queue berisi [10, 20, 30] lalu dequeue sekali, apa yang keluar?",
@@ -247,7 +263,13 @@
       },
       {
         id: 2, color: "#a855f7", title: "Infix, Postfix, dan Prefix",
+        complexity: "Konversi & Evaluasi: O(n)",
         summary: "Notasi ekspresi aritmetika. Infix (A + B), Postfix (A B +), Prefix (+ A B). Stack dipakai untuk mengatur prioritas operator dan tanda kurung.",
+        notes: [
+          "Kompleksitas: O(n) waktu dan ruang sebanding panjang token ekspresi.",
+          "Kelebihan & keterbatasan: Postfix/Prefix menghilangkan ambiguitas tanda kurung, tapi kurang alami dibaca manusia.",
+          "Penerapan nyata: compiler, kalkulator ilmiah, evaluasi rumus spreadsheet."
+        ],
         code: `def infix_to_postfix(expr):\n    prec = {"+": 1, "-": 1, "*": 2, "/": 2}\n    stack, out = [], []\n    for tok in expr.split():\n        if tok.isalnum(): out.append(tok)\n        elif tok == "(": stack.append(tok)\n        elif tok == ")":\n            while stack and stack[-1] != "(": out.append(stack.pop())\n            stack.pop()\n        else:\n            while stack and stack[-1] != "(" and prec.get(stack[-1], 0) >= prec[tok]:\n                out.append(stack.pop())\n            stack.append(tok)\n    return " ".join(out + stack[::-1])\n\nprint(infix_to_postfix("( A + B ) * C"))`,
         trace: "A, B masuk output; '+' keluar saat ')'; '*' masuk stack; C ke output; sisa '*' keluar -> A B + C *.",
         q: "Apa bentuk Postfix dari X + Y?",
@@ -255,7 +277,13 @@
       },
       {
         id: 3, color: "#22c55e", title: "Bubble Sort dan Selection Sort",
+        complexity: "Waktu: O(n^2) | Ruang: O(1)",
         summary: "Sorting dasar O(n^2). Bubble Sort menukar elemen bersebelahan; Selection Sort memilih nilai minimum tiap iterasi lalu menaruhnya ke depan.",
+        notes: [
+          "Kompleksitas: Bubble Sort O(n) best case (dengan flag swap) dan O(n^2) worst case; Selection Sort selalu O(n^2) perbandingan.",
+          "Kelebihan & keterbatasan: mudah dipahami & in-place, tetapi lambat untuk dataset besar.",
+          "Penerapan nyata: pembelajaran algoritma, validasi urutan data kecil, embedded memory terbatas."
+        ],
         code: `def selection_sort(arr):\n    a = arr[:]\n    for i in range(len(a)):\n        idx_min = i\n        for j in range(i + 1, len(a)):\n            if a[j] < a[idx_min]: idx_min = j\n        a[i], a[idx_min] = a[idx_min], a[i]\n    return a\n\nprint(selection_sort([4, 2, 3, 1]))`,
         trace: "Pada [4, 2, 3, 1], iterasi pertama menemukan min=1 di indeks 3, lalu ditukar dengan 4 -> [1, 2, 3, 4].",
         q: "Manakah yang memilih nilai minimum per putaran: Bubble Sort atau Selection Sort?",
@@ -263,7 +291,13 @@
       },
       {
         id: 4, color: "#06b6d4", title: "Searching",
+        complexity: "Linear: O(n) | Binary: O(log n)",
         summary: "Linear Search O(n) cocok untuk data acak. Binary Search O(log n) membagi dua rentang pencarian dan mensyaratkan data terurut.",
+        notes: [
+          "Kompleksitas: Linear Search O(n) tanpa prasyarat; Binary Search O(log n) dengan ruang O(1) (iteratif).",
+          "Kelebihan & keterbatasan: Binary Search jauh lebih cepat, tapi gagal jika array belum terurut atau memakai linked list murni.",
+          "Penerapan nyata: pencarian rentang nilai, lower/upper bound, lookup indeks."
+        ],
         code: `def binary_search(arr, target):\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target: return mid\n        elif arr[mid] < target: lo = mid + 1\n        else: hi = mid - 1\n    return -1\n\nprint(binary_search([10, 20, 30, 40, 50], 40))`,
         trace: "mid=2 (30 < 40) -> geser lo=3 -> mid=3 (40 == 40) -> ditemukan di indeks 3.",
         q: "Apa syarat utama Binary Search?",
@@ -271,7 +305,13 @@
       },
       {
         id: 5, color: "#f97316", title: "Insertion Sort, Quick Sort, dan Merge Sort",
+        complexity: "Merge/Quick avg: O(n log n)",
         summary: "Insertion Sort menyisipkan elemen ke posisi tepat. Merge Sort O(n log n) stabil (divide & conquer). Quick Sort memakai pivot untuk partisi.",
+        notes: [
+          "Kompleksitas: Insertion O(n) best / O(n^2) worst; Merge O(n log n) waktu & O(n) ruang; Quick O(n log n) rata-rata, O(n^2) worst.",
+          "Kelebihan & keterbatasan: Merge Sort terjamin stabil; Quick Sort hemat memori jika partisi seimbang.",
+          "Penerapan nyata: Timsort (gabungan Insertion + Merge di Python), sorting eksternal, pengurutan katalog."
+        ],
         code: `def insertion_sort(arr):\n    a = arr[:]\n    for i in range(1, len(a)):\n        key, j = a[i], i - 1\n        while j >= 0 and a[j] > key:\n            a[j + 1] = a[j]; j -= 1\n        a[j + 1] = key\n    return a\n\nprint(insertion_sort([5, 3, 4]))`,
         trace: "3 digeser ke depan 5 -> [3, 5, 4], lalu 4 disisipkan di antara 3 dan 5 -> [3, 4, 5].",
         q: "Sorting mana yang menggunakan prinsip pivot?",
@@ -279,7 +319,13 @@
       },
       {
         id: 6, color: "#ec4899", title: "Hashing",
+        complexity: "Rata-rata: O(1) | Terburuk: O(n)",
         summary: "Memetakan key ke indeks tabel lewat fungsi hash (mis. modulo m), rata-rata O(1). Collision ditangani dengan chaining atau open addressing.",
+        notes: [
+          "Kompleksitas: O(1) rata-rata untuk insert/search/delete; load factor tinggi memicu collision dan rehashing.",
+          "Kelebihan & keterbatasan: lookup sangat cepat, namun urutan data tidak terjaga dan butuh fungsi hash yang baik.",
+          "Penerapan nyata: dictionary/map, cache, deduplikasi data, indeks basis data."
+        ],
         code: `def hash_insert(table, key):\n    idx = sum(ord(c) for c in key) % len(table)\n    table[idx].append(key)\n    return idx\n\ntable = [[] for _ in range(7)]\nfor k in ["NIM01", "NIM02", "NIM08"]:\n    hash_insert(table, k)\nprint(table)`,
         trace: "Nilai ASCII tiap karakter dijumlahkan lalu di-modulo 7 untuk menentukan bucket tempat key disimpan.",
         q: "Jika ukuran tabel 7 dan fungsi hash x % 7, berapa indeks untuk x = 15?",
@@ -287,7 +333,13 @@
       },
       {
         id: 7, color: "#3b82f6", title: "Linked List",
+        complexity: "Insert/Delete head: O(1) | Akses: O(n)",
         summary: "Struktur data dinamis berbasis node & pointer. Insert/delete di head cepat O(1) tanpa menggeser seluruh elemen.",
+        notes: [
+          "Kompleksitas: O(1) insert/delete di head (bila pointer tersedia); O(n) pencarian dan akses indeks ke-k.",
+          "Kelebihan & keterbatasan: ukuran dinamis tanpa realokasi besar, tetapi ada overhead memori pointer & cache locality lebih rendah.",
+          "Penerapan nyata: implementasi bucket chaining pada hash table, playlist, alokasi memori dinamis."
+        ],
         code: `class Node:\n    def __init__(self, data, nxt=None):\n        self.data, self.next = data, nxt\n\nhead = Node(10, Node(20, Node(30)))\ncur, vals = head, []\nwhile cur:\n    vals.append(cur.data); cur = cur.next\nprint(vals)`,
         trace: "Penelusuran dimulai dari head (10) -> 20 -> 30 -> None, menghasilkan [10, 20, 30].",
         q: "Apa penanda akhir pada singly linked list?",
@@ -295,7 +347,13 @@
       },
       {
         id: 8, color: "#84cc16", title: "Tree",
+        complexity: "BST avg: O(log n) | Skewed: O(n)",
         summary: "Struktur hierarkis dengan root, parent, child, dan leaf. Pada BST, traversal Inorder menghasilkan urutan naik.",
+        notes: [
+          "Kompleksitas: O(h) untuk operasi BST (h = tinggi pohon); pohon tidak seimbang bisa merosot ke O(n).",
+          "Kelebihan & keterbatasan: mendukung pencarian terurut & rentang, tetapi butuh balancing (AVL/Red-Black) untuk performa konsisten.",
+          "Penerapan nyata: sistem direktori folder, DOM HTML, indeks B-Tree pada database."
+        ],
         code: `class TreeNode:\n    def __init__(self, val):\n        self.val, self.left, self.right = val, None, None\n\ndef insert_bst(root, val):\n    if not root: return TreeNode(val)\n    if val < root.val: root.left = insert_bst(root.left, val)\n    else: root.right = insert_bst(root.right, val)\n    return root\n\ndef inorder(root):\n    return inorder(root.left) + [root.val] + inorder(root.right) if root else []`,
         trace: "Nilai lebih kecil dari root masuk kiri, lebih besar ke kanan; Inorder mencetak terurut naik.",
         q: "Node yang tidak memiliki anak disebut apa?",
@@ -303,7 +361,13 @@
       },
       {
         id: 9, color: "#eab308", title: "Graph",
+        complexity: "BFS/DFS: O(V + E)",
         summary: "Kumpulan vertex dan edge (berarah/tidak berarah). BFS memakai queue untuk penelusuran level/jarak terdekat; DFS memakai stack/rekursi.",
+        notes: [
+          "Kompleksitas: O(V + E) dengan adjacency list; adjacency matrix memakan ruang O(V^2).",
+          "Kelebihan & keterbatasan: sangat ekspresif untuk relasi kompleks, namun traversal perlu visited set agar tidak terjadi infinite loop pada cycle.",
+          "Penerapan nyata: rute peta & navigasi (Dijkstra/BFS), jejaring sosial, dependensi paket."
+        ],
         code: `from collections import deque\n\ndef bfs(graph, start):\n    visited, q, order = {start}, deque([start]), []\n    while q:\n        u = q.popleft(); order.append(u)\n        for v in graph.get(u, []):\n            if v not in visited:\n                visited.add(v); q.append(v)\n    return order\n\ng = {"A": ["B", "C"], "B": ["D"], "C": ["D"], "D": []}\nprint(bfs(g, "A"))`,
         trace: "Mulai dari 'A' -> kunjungi 'B' dan 'C' -> ambil 'B' -> kunjungi 'D' -> ['A', 'B', 'C', 'D'].",
         q: "Struktur data apa yang dipakai BFS untuk antrean kunjungan?",
@@ -319,6 +383,7 @@
       <button class="topic-btn" style="--c:${m.color}" onclick="openTopic(${m.id})">
         <div class="num">MATERI ${m.id}</div>
         <div class="title">${m.title}</div>
+        <div class="meta">${m.complexity}</div>
       </button>
     `).join("");
 
@@ -326,6 +391,8 @@
       const m = MATERI.find(x => x.id === id);
       document.getElementById("modal-title").textContent = `${m.id}. ${m.title}`;
       document.getElementById("modal-summary").textContent = m.summary;
+      document.getElementById("modal-notes").innerHTML =
+        (m.notes || []).map(note => `<li>${note}</li>`).join("");
       document.getElementById("modal-code").textContent = m.code;
       document.getElementById("modal-trace").textContent = m.trace;
       document.getElementById("modal-quiz").innerHTML = `
