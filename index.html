@@ -6,35 +6,36 @@
   <title>Rangkuman Struktur Data &amp; Simulasi</title>
   <style>
     :root {
-      --bg: #080d1a;
-      --panel: #111827;
-      --card: #162033;
-      --border: #334155;
-      --text: #f8fafc;
+      --bg: #0c1020;
+      --panel: #13192e;
+      --card: #172038;
+      --code-bg: #0a0f1d;
+      --border: #2a3759;
+      --text: #f1f5f9;
       --muted: #94a3b8;
-      --accent: #38bdf8;
+      --accent: #60a5fa;
       --ok: #22c55e;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Segoe UI", system-ui, sans-serif;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
-    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 26px 20px 72px; }
     .hero {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      background: linear-gradient(135deg, #2563eb, #1e40af);
       border-radius: 18px;
-      padding: 28px;
-      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.28);
+      padding: 28px 30px;
+      box-shadow: 0 18px 40px rgba(30, 64, 175, 0.35);
     }
-    .hero h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 3vw, 2.3rem); }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.65rem, 3vw, 2.35rem); }
     .hero p { margin: 0; color: rgba(255, 255, 255, 0.92); }
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 16px;
       margin-top: 18px;
     }
@@ -42,11 +43,11 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
+      padding: 20px;
     }
     .topic-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
       margin-top: 14px;
     }
@@ -60,33 +61,33 @@
       cursor: pointer;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
-    .topic-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+    .topic-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4); }
     .topic-btn .num { font-size: 12px; color: var(--muted); font-weight: 700; }
-    .topic-btn .title { font-size: 1.05rem; font-weight: 700; margin-top: 4px; }
+    .topic-btn .title { font-size: 1.06rem; font-weight: 700; margin-top: 4px; }
     .topic-btn .meta { font-size: 0.82rem; color: var(--accent); margin-top: 6px; }
-    section { margin-top: 26px; }
+    section { margin-top: 28px; }
     h2 { margin: 0 0 12px; font-size: 1.3rem; }
-    h3 { margin: 16px 0 6px; font-size: 1rem; color: var(--accent); }
     ol.anggota { margin: 0; padding-left: 20px; }
     ol.anggota li { margin: 5px 0; }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .tabs button, .controls button {
+    .tabs button, .controls button, .nav-pill {
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 9px 14px;
-      border-radius: 10px;
+      padding: 9px 15px;
+      border-radius: 999px;
       cursor: pointer;
       font-weight: 600;
+      font-size: 0.9rem;
     }
-    .tabs button.active, .tabs button:hover, .controls button:hover {
+    .tabs button.active, .tabs button:hover, .controls button:hover, .nav-pill:hover {
       background: var(--accent);
-      color: #080d1a;
+      color: #090d16;
       border-color: var(--accent);
     }
     .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     input {
-      background: var(--bg);
+      background: var(--code-bg);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 9px 12px;
@@ -94,152 +95,166 @@
     }
     .bars {
       display: flex; align-items: flex-end; gap: 8px; height: 185px;
-      padding: 14px; background: var(--bg); border: 1px solid var(--border);
+      padding: 14px; background: var(--code-bg); border: 1px solid var(--border);
       border-radius: 12px; margin-top: 12px;
     }
     .bar {
       flex: 1; background: var(--accent); border-radius: 6px 6px 0 0;
       display: flex; align-items: flex-end; justify-content: center;
-      padding-bottom: 6px; font-size: 12px; font-weight: 700; color: #080d1a;
+      padding-bottom: 6px; font-size: 12px; font-weight: 700; color: #090d16;
     }
     .bar.hit { background: var(--ok); }
     .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 12px; }
-    .slot { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 0.9rem; }
+    .slot { background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 0.9rem; }
     pre {
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px; overflow: auto; margin: 8px 0 0;
-      font-size: 0.88rem;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow: auto;
+      margin: 10px 0 0;
+      font-size: 0.87rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+    code.inline {
+      background: rgba(96, 165, 250, 0.14);
+      color: #93c5fd;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
     }
     details {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 14px; margin-top: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 8px;
     }
     summary { cursor: pointer; font-weight: 600; color: var(--accent); }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82);
-      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: min(800px, 100%); max-height: 88vh; overflow: auto;
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 16px; padding: 22px;
-    }
-    .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .muted { color: var(--muted); font-size: 0.94rem; }
-    .info-box {
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-top: 8px;
-      font-size: 0.92rem;
+
+    /* Halaman / Reader Detail Materi */
+    .reader-view { display: none; }
+    .reader-view.active { display: block; }
+    .home-view.hidden { display: none; }
+    .lesson-banner {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-radius: 16px;
+      padding: 22px 26px;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.3);
+      margin-bottom: 24px;
     }
-    .meta-list {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      color: var(--text);
-      font-size: 0.92rem;
+    .lesson-banner h1 { margin: 0; font-size: clamp(1.45rem, 2.8vw, 2rem); }
+    .lesson-banner p { margin: 6px 0 0; color: rgba(255, 255, 255, 0.9); font-size: 0.95rem; }
+    .sec-title {
+      color: var(--accent);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 26px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px dashed var(--border);
     }
-    .meta-list li { margin: 4px 0; }
+    .bullet-list { margin: 8px 0 12px; padding-left: 20px; }
+    .bullet-list li { margin: 4px 0; }
+    .quiz-item { margin: 14px 0; }
+    .quiz-q { font-weight: 600; margin-bottom: 4px; }
+    .prog-title { font-weight: 700; margin: 18px 0 6px; color: #f8fafc; }
+    .lesson-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="hero">
-      <h1>Rangkuman Struktur Data</h1>
-      <p>Tugas Tambahan Pengganti Pertemuan 12 • Resume Materi, Program &amp; Pengerjaan, Soal Mudah, serta Simulasi</p>
-    </header>
+    <!-- HALAMAN UTAMA -->
+    <div id="home-view" class="home-view">
+      <header class="hero">
+        <h1>Rangkuman Struktur Data</h1>
+        <p>Tugas Tambahan Pengganti Pertemuan 12 • Materi Lengkap, Implementasi Class Python, Soal Latihan, Soal Program &amp; Simulasi</p>
+      </header>
 
-    <div class="info-grid">
-      <div class="card">
-        <h2 id="nama-kelompok">Anggota Kelompok</h2>
-        <ol class="anggota" id="anggota-list"></ol>
-      </div>
-      <div class="card">
-        <h2>Navigasi &amp; Repositori</h2>
-        <p class="muted" style="margin:0 0 12px;">
-          GitHub: <strong>javiersaviola97-lgtm/Struktur-Data-Pertemuan-1-15-</strong>
-        </p>
-        <div class="controls">
-          <a href="#daftar-materi"><button type="button">Daftar Materi</button></a>
-          <a href="#simulasi"><button type="button">Simulasi</button></a>
-          <button type="button" onclick="downloadSelf()">Unduh index.html</button>
+      <div class="info-grid">
+        <div class="card">
+          <h2>Kelompok Struktur Data</h2>
+          <ol class="anggota" id="anggota-list"></ol>
+        </div>
+        <div class="card">
+          <h2>Navigasi &amp; Repositori</h2>
+          <p class="muted" style="margin:0 0 12px;">
+            GitHub: <strong>javiersaviola97-lgtm/Struktur-Data-Pertemuan-1-15-</strong>
+          </p>
+          <div class="controls">
+            <a href="#daftar-materi"><button type="button">Daftar Materi</button></a>
+            <a href="#simulasi"><button type="button">Simulasi</button></a>
+            <button type="button" onclick="downloadSelf()">Unduh index.html</button>
+          </div>
         </div>
       </div>
+
+      <section id="daftar-materi">
+        <h2>Daftar Materi (Klik untuk Membuka Pembahasan Lengkap, Soal Latihan &amp; Soal Program)</h2>
+        <div class="topic-grid" id="topic-grid"></div>
+      </section>
+
+      <section id="simulasi" class="card">
+        <h2>Simulasi Interaktif</h2>
+        <div class="tabs">
+          <button class="active" data-tab="sort">Sorting</button>
+          <button data-tab="search">Searching</button>
+          <button data-tab="hash">Hashing</button>
+          <button data-tab="bst">Binary Search Tree</button>
+        </div>
+
+        <div id="panel-sort">
+          <div class="controls">
+            <button type="button" onclick="runBubbleSort()">Jalankan Bubble Sort</button>
+            <button type="button" onclick="resetSort()">Acak Data</button>
+          </div>
+          <div class="bars" id="sort-bars"></div>
+        </div>
+
+        <div id="panel-search" style="display:none">
+          <div class="controls">
+            <input id="search-target" type="number" value="40" />
+            <button type="button" onclick="runBinarySearch()">Binary Search</button>
+          </div>
+          <p id="search-log" class="muted"></p>
+          <div class="bars" id="search-bars"></div>
+        </div>
+
+        <div id="panel-hash" style="display:none">
+          <div class="controls">
+            <input id="hash-key" type="text" value="NIM01" />
+            <button type="button" onclick="insertHash()">Insert (mod 7)</button>
+          </div>
+          <div class="slots" id="hash-slots"></div>
+        </div>
+
+        <div id="panel-bst" style="display:none">
+          <div class="controls">
+            <input id="bst-val" type="number" value="50" />
+            <button type="button" onclick="insertBst()">Insert Node</button>
+          </div>
+          <p id="bst-inorder" class="muted"></p>
+          <pre id="bst-tree"></pre>
+        </div>
+      </section>
     </div>
 
-    <section id="daftar-materi">
-      <h2>Daftar Materi (Klik untuk Penjelasan, Keterangan Lanjutan, Program, Pengerjaan &amp; Soal)</h2>
-      <div class="topic-grid" id="topic-grid"></div>
-    </section>
-
-    <section id="simulasi" class="card">
-      <h2>Simulasi Interaktif</h2>
-      <div class="tabs">
-        <button class="active" data-tab="sort">Sorting</button>
-        <button data-tab="search">Searching</button>
-        <button data-tab="hash">Hashing</button>
-        <button data-tab="bst">Binary Search Tree</button>
-      </div>
-
-      <div id="panel-sort">
-        <div class="controls">
-          <button type="button" onclick="runBubbleSort()">Jalankan Bubble Sort</button>
-          <button type="button" onclick="resetSort()">Acak Data</button>
-        </div>
-        <div class="bars" id="sort-bars"></div>
-      </div>
-
-      <div id="panel-search" style="display:none">
-        <div class="controls">
-          <input id="search-target" type="number" value="40" />
-          <button type="button" onclick="runBinarySearch()">Binary Search</button>
-        </div>
-        <p id="search-log" class="muted"></p>
-        <div class="bars" id="search-bars"></div>
-      </div>
-
-      <div id="panel-hash" style="display:none">
-        <div class="controls">
-          <input id="hash-key" type="text" value="NIM01" />
-          <button type="button" onclick="insertHash()">Insert (mod 7)</button>
-        </div>
-        <div class="slots" id="hash-slots"></div>
-      </div>
-
-      <div id="panel-bst" style="display:none">
-        <div class="controls">
-          <input id="bst-val" type="number" value="50" />
-          <button type="button" onclick="insertBst()">Insert Node</button>
-        </div>
-        <p id="bst-inorder" class="muted"></p>
-        <pre id="bst-tree"></pre>
-      </div>
-    </section>
-  </div>
-
-  <div class="modal-backdrop" id="modal" onclick="if(event.target===this) closeModal()">
-    <div class="modal">
-      <div class="modal-top">
-        <h2 id="modal-title" style="margin:0;"></h2>
-        <button type="button" onclick="closeModal()">Tutup</button>
-      </div>
-      <h3>Penjelasan Singkat</h3>
-      <p id="modal-summary" class="muted" style="margin:0;"></p>
-      <h3>Keterangan Lanjutan</h3>
-      <ul id="modal-notes" class="meta-list"></ul>
-      <h3>Program (Python)</h3>
-      <pre id="modal-code"></pre>
-      <h3>Pengerjaan / Trace</h3>
-      <div id="modal-trace" class="info-box"></div>
-      <h3>Soal Mudah</h3>
-      <div id="modal-quiz"></div>
-    </div>
+    <!-- HALAMAN DETAIL MATERI -->
+    <div id="reader-view" class="reader-view"></div>
   </div>
 
   <script>
-    const NAMA_KELOMPOK = "Kelompok Struktur Data";
     const ANGGOTA_KELOMPOK = [
       "Javier Saviola Asfarez Ananta (240411100075)",
       "Aminul Yaqin (240411100232)",
@@ -248,134 +263,733 @@
 
     const MATERI = [
       {
-        id: 1, color: "#6366f1", title: "Stack, Antrian, dan Double Antrian",
-        complexity: "Push/Pop/Enqueue/Dequeue: O(1)",
-        summary: "Stack bersifat LIFO (push/pop di top). Queue bersifat FIFO (enqueue di rear, dequeue di front). Deque mendukung operasi di kedua ujung.",
-        notes: [
-          "Kompleksitas: O(1) amortis untuk operasi di ujung dengan collections.deque (hindari list.pop(0) yang O(n)).",
-          "Kelebihan & keterbatasan: sangat cepat untuk antrean/riwayat, namun tidak ideal untuk akses acak indeks tengah.",
-          "Penerapan nyata: fitur Undo/Redo, call stack rekursi, antrean cetak (printer queue), sliding window."
+        id: 1,
+        color: "#6366f1",
+        title: "Stack, Queue, dan Deque",
+        subtitle: "Struktur data linear LIFO, FIFO, dan antrean dua ujung lengkap dengan class Python",
+        sections: [
+          {
+            heading: "Stack (LIFO)",
+            desc: "Data masuk dan keluar dari ujung yang sama, yaitu <strong>top</strong>. Ujung lainnya disebut <strong>base</strong>. Yang terakhir masuk keluar pertama (<em>Last In, First Out</em>).",
+            bullets: [
+              "<code class='inline'>push(x)</code> menambah elemen ke top, <code class='inline'>pop()</code> mengambil dan menghapus elemen dari top",
+              "<code class='inline'>peek()</code> melihat elemen paling atas tanpa menghapusnya",
+              "<code class='inline'>isEmpty()</code> memeriksa apakah stack kosong, <code class='inline'>size()</code> menghitung jumlah item"
+            ],
+            code: `class Stack:
+    def __init__(self): self.items = []
+    def isEmpty(self): return self.items == []
+    def push(self, x): self.items.append(x)
+    def pop(self): return self.items.pop()
+    def peek(self): return self.items[-1]
+    def size(self): return len(self.items)`
+          },
+          {
+            heading: "Queue (FIFO)",
+            desc: "Data masuk dari <strong>rear</strong> (belakang) dan keluar dari <strong>front</strong> (depan), seperti antrean loket (<em>First In, First Out</em>).",
+            bullets: [
+              "<code class='inline'>enqueue(x)</code> menambahkan item baru di posisi belakang (indeks 0)",
+              "<code class='inline'>dequeue()</code> mengeluarkan item terdepan yang paling awal masuk",
+              "<code class='inline'>isEmpty()</code> dan <code class='inline'>size()</code> mengecek kondisi dan panjang antrean"
+            ],
+            code: `class Queue:
+    def __init__(self): self.items = []
+    def isEmpty(self): return self.items == []
+    def enqueue(self, x): self.items.insert(0, x)
+    def dequeue(self): return self.items.pop()
+    def size(self): return len(self.items)`
+          },
+          {
+            heading: "Deque (Double-Ended Queue)",
+            desc: "Antrean dua ujung: elemen dapat ditambah maupun dihapus baik dari depan (<strong>front</strong>) maupun belakang (<strong>rear</strong>).",
+            bullets: [
+              "<code class='inline'>addFront(x)</code> &amp; <code class='inline'>removeFront()</code> beroperasi di ujung depan",
+              "<code class='inline'>addRear(x)</code> &amp; <code class='inline'>removeRear()</code> beroperasi di ujung belakang"
+            ],
+            code: `class Deque:
+    def __init__(self): self.items = []
+    def isEmpty(self): return self.items == []
+    def addFront(self, x): self.items.append(x)
+    def addRear(self, x): self.items.insert(0, x)
+    def removeFront(self): return self.items.pop()
+    def removeRear(self): return self.items.pop(0)
+    def size(self): return len(self.items)`
+          }
         ],
-        code: `from collections import deque\n\nstack = []\nstack.append("A"); stack.append("B")\npop_stack = stack.pop()  # "B"\n\nqueue = deque(["1", "2"])\npop_queue = queue.popleft()  # "1"\n\ndq = deque(["X"])\ndq.appendleft("Y"); dq.append("Z")\nprint(stack, pop_stack, list(queue), pop_queue, list(dq))`,
-        trace: "Stack menjadi ['A','B'], pop() mengambil 'B'. Queue mengeluarkan '1' (FIFO). Deque menjadi ['Y','X','Z'].",
-        q: "Jika queue berisi [10, 20, 30] lalu dequeue sekali, apa yang keluar?",
-        a: "10 (FIFO)."
+        latihan: [
+          { q: "1. Stack adalah? A. FIFO, B. LIFO, C. pohon, D. graf", a: "B. LIFO (Last In, First Out)" },
+          { q: "2. Operasi utama Stack? A. Insert/Delete, B. Push/Pop, C. Enqueue/Dequeue, D. Search/Sort", a: "B. Push dan Pop" },
+          { q: "3. Stack [10, 20, 30]: elemen terakhir dimasukkan?", a: "30" },
+          { q: "4. pop() pada [5, 8, 12, 20] mengeluarkan?", a: "20" },
+          { q: "5. Push A, Push B, Push C, Pop, Pop, Push D. Isi akhir?", a: "['A', 'D'] (top = D)" },
+          { q: "6. Enqueue 1, 2, 3 lalu dequeue. Apa yang keluar?", a: "1 (FIFO)" }
+        ],
+        programNote: "Semua jawaban memakai class Stack / Queue di atas.",
+        programs: [
+          {
+            title: "Cek palindrome (\"KATAK\")",
+            code: `def palindrome(kata):
+    s = Stack()
+    for h in kata: s.push(h)
+    balik = ""
+    while not s.isEmpty(): balik += s.pop()
+    return "Palindrome" if balik == kata else "Bukan palindrome"
+
+print(palindrome("KATAK"))`
+          },
+          {
+            title: "Simulasi Undo (contoh: Halo, Dunia, Belajar Stack, UNDO menghasilkan Dunia)",
+            code: `s = Stack()
+while True:
+    teks = input("Input (kosong = selesai): ")
+    if teks == "": break
+    if teks == "UNDO":
+        if not s.isEmpty(): s.pop()
+        if not s.isEmpty(): print(s.peek())
+    else:
+        s.push(teks)`
+          },
+          {
+            title: "Balik urutan kata",
+            code: `s = Stack()
+for k in "Saya belajar struktur data".split(): s.push(k)
+while not s.isEmpty(): print(s.pop(), end=" ")`
+          },
+          {
+            title: "Hitung jumlah elemen tanpa len()",
+            code: `s = Stack()
+for x in [4, 7, 9]: s.push(x)
+jumlah = 0
+while not s.isEmpty():
+    s.pop()
+    jumlah += 1
+print(jumlah)`
+          },
+          {
+            title: "Hapus angka 30 dari [10, 20, 30, 40, 50] tanpa merusak urutan",
+            code: `s, bantu = Stack(), Stack()
+for x in [10, 20, 30, 40, 50]: s.push(x)
+while not s.isEmpty():
+    x = s.pop()
+    if x != 30: bantu.push(x)
+while not bantu.isEmpty(): s.push(bantu.pop())
+print(s.items)`
+          }
+        ]
       },
       {
-        id: 2, color: "#a855f7", title: "Infix, Postfix, dan Prefix",
-        complexity: "Konversi & Evaluasi: O(n)",
-        summary: "Notasi ekspresi aritmetika. Infix (A + B), Postfix (A B +), Prefix (+ A B). Stack dipakai untuk mengatur prioritas operator dan tanda kurung.",
-        notes: [
-          "Kompleksitas: O(n) waktu dan ruang sebanding panjang token ekspresi.",
-          "Kelebihan & keterbatasan: Postfix/Prefix menghilangkan ambiguitas tanda kurung, tapi kurang alami dibaca manusia.",
-          "Penerapan nyata: compiler, kalkulator ilmiah, evaluasi rumus spreadsheet."
+        id: 2,
+        color: "#a855f7",
+        title: "Infix, Prefix, dan Postfix",
+        subtitle: "Notasi penulisan ekspresi aritmetika, konversi berbasis Stack, dan evaluasi nilai",
+        sections: [
+          {
+            heading: "Tiga Jenis Notasi Ekspresi",
+            desc: "Ekspresi aritmetika dibedakan berdasarkan posisi <strong>operator</strong> terhadap <strong>operand</strong>.",
+            bullets: [
+              "<strong>Infix</strong> (<code class='inline'>A + B</code>): operator berada di tengah operand; butuh tanda kurung untuk mengatur prioritas",
+              "<strong>Prefix</strong> (<code class='inline'>+ A B</code>): operator ditulis sebelum operand (notasi Polish)",
+              "<strong>Postfix</strong> (<code class='inline'>A B +</code>): operator ditulis setelah operand (Reverse Polish Notation), dievaluasi kiri ke kanan tanpa tanda kurung"
+            ],
+            code: `def infix_to_postfix(expr):
+    prec = {"+": 1, "-": 1, "*": 2, "/": 2, "^": 3}
+    stack, out = [], []
+    for tok in expr.split():
+        if tok.isalnum():
+            out.append(tok)
+        elif tok == "(":
+            stack.append(tok)
+        elif tok == ")":
+            while stack and stack[-1] != "(":
+                out.append(stack.pop())
+            stack.pop()
+        else:
+            while stack and stack[-1] != "(" and prec.get(stack[-1], 0) >= prec[tok]:
+                out.append(stack.pop())
+            stack.append(tok)
+    while stack:
+        out.append(stack.pop())
+    return " ".join(out)`
+          },
+          {
+            heading: "Evaluasi Ekspresi Postfix",
+            desc: "Setiap angka (operand) di-<strong>push</strong> ke stack. Saat bertemu operator, dua operand teratas di-<strong>pop</strong>, dihitung, lalu hasilnya di-<strong>push</strong> kembali.",
+            bullets: [
+              "Operand pertama yang di-pop menjadi operan kanan (<code class='inline'>b = stack.pop()</code>)",
+              "Operand kedua yang di-pop menjadi operan kiri (<code class='inline'>a = stack.pop()</code>)",
+              "Di akhir ekspresi, stack menyisakan tepat satu nilai hasil akhir"
+            ],
+            code: `def eval_postfix(expr):
+    stack = []
+    for tok in expr.split():
+        if tok.isdigit():
+            stack.append(int(tok))
+        else:
+            b, a = stack.pop(), stack.pop()
+            if tok == "+": stack.append(a + b)
+            elif tok == "-": stack.append(a - b)
+            elif tok == "*": stack.append(a * b)
+            elif tok == "/": stack.append(a // b)
+    return stack[0]`
+          }
         ],
-        code: `def infix_to_postfix(expr):\n    prec = {"+": 1, "-": 1, "*": 2, "/": 2}\n    stack, out = [], []\n    for tok in expr.split():\n        if tok.isalnum(): out.append(tok)\n        elif tok == "(": stack.append(tok)\n        elif tok == ")":\n            while stack and stack[-1] != "(": out.append(stack.pop())\n            stack.pop()\n        else:\n            while stack and stack[-1] != "(" and prec.get(stack[-1], 0) >= prec[tok]:\n                out.append(stack.pop())\n            stack.append(tok)\n    return " ".join(out + stack[::-1])\n\nprint(infix_to_postfix("( A + B ) * C"))`,
-        trace: "A, B masuk output; '+' keluar saat ')'; '*' masuk stack; C ke output; sisa '*' keluar -> A B + C *.",
-        q: "Apa bentuk Postfix dari X + Y?",
-        a: "X Y +"
+        latihan: [
+          { q: "1. Operator berada setelah operand adalah notasi? A. Infix, B. Prefix, C. Postfix, D. Radix", a: "C. Postfix" },
+          { q: "2. Bentuk Postfix dari (A + B) * C adalah?", a: "A B + C *" },
+          { q: "3. Bentuk Prefix dari A + B * C adalah?", a: "+ A * B C" },
+          { q: "4. Hasil evaluasi Postfix '5 3 + 2 *' adalah?", a: "16 ((5 + 3) * 2)" },
+          { q: "5. Struktur data utama untuk konversi Infix ke Postfix?", a: "Stack" }
+        ],
+        programNote: "Program menggunakan fungsi konversi dan evaluasi Postfix di atas.",
+        programs: [
+          {
+            title: "Konversi Infix ke Postfix dan hitung nilainya",
+            code: `ekspresi = "( 10 + 5 ) * 2"
+post = infix_to_postfix(ekspresi)
+print("Postfix:", post)
+print("Hasil  :", eval_postfix(post))`
+          },
+          {
+            title: "Konversi Infix ke Prefix dengan membalik string",
+            code: `def infix_to_prefix(expr):
+    tokens = expr.split()[::-1]
+    swapped = ["(" if t == ")" else ")" if t == "(" else t for t in tokens]
+    post = infix_to_postfix(" ".join(swapped))
+    return " ".join(post.split()[::-1])
+
+print(infix_to_prefix("( A + B ) * C"))`
+          },
+          {
+            title: "Cek keseimbangan tanda kurung",
+            code: `def cek_kurung(teks):
+    s = []
+    pasangan = {")": "(", "]": "[", "}": "{"}
+    for c in teks:
+        if c in "([{": s.append(c)
+        elif c in ")]}":
+            if not s or s.pop() != pasangan[c]:
+                return False
+    return len(s) == 0
+
+print(cek_kurung("((A+B)*[C-D])"))`
+          }
+        ]
       },
       {
-        id: 3, color: "#22c55e", title: "Bubble Sort dan Selection Sort",
-        complexity: "Waktu: O(n^2) | Ruang: O(1)",
-        summary: "Sorting dasar O(n^2). Bubble Sort menukar elemen bersebelahan; Selection Sort memilih nilai minimum tiap iterasi lalu menaruhnya ke depan.",
-        notes: [
-          "Kompleksitas: Bubble Sort O(n) best case (dengan flag swap) dan O(n^2) worst case; Selection Sort selalu O(n^2) perbandingan.",
-          "Kelebihan & keterbatasan: mudah dipahami & in-place, tetapi lambat untuk dataset besar.",
-          "Penerapan nyata: pembelajaran algoritma, validasi urutan data kecil, embedded memory terbatas."
+        id: 3,
+        color: "#22c55e",
+        title: "Bubble Sort dan Selection Sort",
+        subtitle: "Algoritma pengurutan perbandingan bertetangga dan pemilihan nilai minimum O(n²)",
+        sections: [
+          {
+            heading: "Bubble Sort",
+            desc: "Membandingkan dua elemen yang bersebelahan dan menukarnya jika urutannya salah. Pada setiap pass, elemen terbesar mengambang ke posisi paling kanan.",
+            bullets: [
+              "Kompleksitas waktu: <strong>O(n)</strong> best case (dengan flag <code class='inline'>swapped</code>), <strong>O(n²)</strong> average &amp; worst case",
+              "Kompleksitas ruang: <strong>O(1)</strong> (<em>in-place</em>) dan bersifat <strong>stabil</strong>"
+            ],
+            code: `def bubble_sort(arr):
+    a = arr[:]
+    n = len(a)
+    for i in range(n - 1):
+        swapped = False
+        for j in range(n - i - 1):
+            if a[j] > a[j + 1]:
+                a[j], a[j + 1] = a[j + 1], a[j]
+                swapped = True
+        if not swapped:
+            break
+    return a`
+          },
+          {
+            heading: "Selection Sort",
+            desc: "Membagi array menjadi bagian terurut (kiri) dan belum terurut (kanan). Setiap iterasi mencari nilai terkecil pada bagian kanan lalu menukarnya ke depan.",
+            bullets: [
+              "Jumlah pertukaran maksimal hanya <strong>n - 1</strong> kali (lebih hemat operasi tulis memori)",
+              "Kompleksitas waktu selalu <strong>O(n²)</strong> pada semua kondisi"
+            ],
+            code: `def selection_sort(arr):
+    a = arr[:]
+    n = len(a)
+    for i in range(n - 1):
+        min_idx = i
+        for j in range(i + 1, n):
+            if a[j] < a[min_idx]:
+                min_idx = j
+        a[i], a[min_idx] = a[min_idx], a[i]
+    return a`
+          }
         ],
-        code: `def selection_sort(arr):\n    a = arr[:]\n    for i in range(len(a)):\n        idx_min = i\n        for j in range(i + 1, len(a)):\n            if a[j] < a[idx_min]: idx_min = j\n        a[i], a[idx_min] = a[idx_min], a[i]\n    return a\n\nprint(selection_sort([4, 2, 3, 1]))`,
-        trace: "Pada [4, 2, 3, 1], iterasi pertama menemukan min=1 di indeks 3, lalu ditukar dengan 4 -> [1, 2, 3, 4].",
-        q: "Manakah yang memilih nilai minimum per putaran: Bubble Sort atau Selection Sort?",
-        a: "Selection Sort."
+        latihan: [
+          { q: "1. Kompleksitas waktu terburuk Bubble Sort dan Selection Sort adalah?", a: "O(n²)" },
+          { q: "2. Setelah 1 pass Bubble Sort ascending pada [5, 1, 4, 2], posisi akhir angka 5 ada di?", a: "Indeks terakhir ([1, 4, 2, 5])" },
+          { q: "3. Pada Selection Sort [29, 10, 14, 37], elemen pertama yang ditukar di iterasi 1?", a: "29 ditukar dengan 10 -> [10, 29, 14, 37]" },
+          { q: "4. Algoritma mana yang melakukan paling banyak (n - 1) kali swap?", a: "Selection Sort" }
+        ],
+        programNote: "Menggunakan fungsi bubble_sort dan selection_sort di atas.",
+        programs: [
+          {
+            title: "Hitung jumlah swap pada Bubble Sort",
+            code: `def bubble_count_swap(arr):
+    a, swaps = arr[:], 0
+    for i in range(len(a) - 1):
+        for j in range(len(a) - i - 1):
+            if a[j] > a[j + 1]:
+                a[j], a[j + 1] = a[j + 1], a[j]
+                swaps += 1
+    return a, swaps
+
+print(bubble_count_swap([5, 3, 4, 1]))`
+          },
+          {
+            title: "Selection Sort Descending (besar ke kecil)",
+            code: `def selection_desc(arr):
+    a = arr[:]
+    for i in range(len(a) - 1):
+        max_idx = i
+        for j in range(i + 1, len(a)):
+            if a[j] > a[max_idx]: max_idx = j
+        a[i], a[max_idx] = a[max_idx], a[i]
+    return a
+
+print(selection_desc([12, 45, 7, 30]))`
+          }
+        ]
       },
       {
-        id: 4, color: "#06b6d4", title: "Searching",
-        complexity: "Linear: O(n) | Binary: O(log n)",
-        summary: "Linear Search O(n) cocok untuk data acak. Binary Search O(log n) membagi dua rentang pencarian dan mensyaratkan data terurut.",
-        notes: [
-          "Kompleksitas: Linear Search O(n) tanpa prasyarat; Binary Search O(log n) dengan ruang O(1) (iteratif).",
-          "Kelebihan & keterbatasan: Binary Search jauh lebih cepat, tapi gagal jika array belum terurut atau memakai linked list murni.",
-          "Penerapan nyata: pencarian rentang nilai, lower/upper bound, lookup indeks."
+        id: 4,
+        color: "#06b6d4",
+        title: "Searching (Linear & Binary Search)",
+        subtitle: "Pencarian sekuensial dan pencarian bagi dua pada koleksi data",
+        sections: [
+          {
+            heading: "Linear Search",
+            desc: "Memeriksa elemen satu per satu dari indeks awal hingga akhir sampai target ditemukan atau seluruh elemen habis diperiksa.",
+            bullets: [
+              "Dapat digunakan pada data yang <strong>belum terurut</strong> maupun Linked List",
+              "Kompleksitas waktu: <strong>O(1)</strong> best case, <strong>O(n)</strong> worst case"
+            ],
+            code: `def linear_search(arr, target):
+    for i, val in enumerate(arr):
+        if val == target:
+            return i
+    return -1`
+          },
+          {
+            heading: "Binary Search",
+            desc: "Membandingkan target dengan elemen tengah (<code class='inline'>mid</code>). Jika berbeda, separuh ruang pencarian langsung dibuang.",
+            bullets: [
+              "<strong>Syarat wajib:</strong> data harus sudah dalam keadaan terurut",
+              "Kompleksitas waktu: <strong>O(log n)</strong> dengan ruang <strong>O(1)</strong> (versi iteratif)"
+            ],
+            code: `def binary_search(arr, target):
+    lo, hi = 0, len(arr) - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1`
+          }
         ],
-        code: `def binary_search(arr, target):\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target: return mid\n        elif arr[mid] < target: lo = mid + 1\n        else: hi = mid - 1\n    return -1\n\nprint(binary_search([10, 20, 30, 40, 50], 40))`,
-        trace: "mid=2 (30 < 40) -> geser lo=3 -> mid=3 (40 == 40) -> ditemukan di indeks 3.",
-        q: "Apa syarat utama Binary Search?",
-        a: "Data harus sudah terurut."
+        latihan: [
+          { q: "1. Syarat mutlak agar Binary Search bekerja dengan benar?", a: "Data harus sudah terurut" },
+          { q: "2. Maksimal langkah Binary Search untuk 1.024 elemen terurut adalah?", a: "10 atau 11 langkah (log2(1024) = 10)" },
+          { q: "3. Pada [10, 20, 30, 40, 50], nilai mid pertama saat mencari 40 adalah?", a: "Indeks 2 (nilai 30)" },
+          { q: "4. Kapan Linear Search lebih tepat dibanding Binary Search?", a: "Saat data acak dan hanya dicari satu kali" }
+        ],
+        programNote: "Menggunakan fungsi linear_search dan binary_search di atas.",
+        programs: [
+          {
+            title: "Binary Search Rekursif",
+            code: `def binary_rec(arr, target, lo, hi):
+    if lo > hi: return -1
+    mid = (lo + hi) // 2
+    if arr[mid] == target: return mid
+    if arr[mid] < target: return binary_rec(arr, target, mid + 1, hi)
+    return binary_rec(arr, target, lo, mid - 1)
+
+data = [5, 12, 19, 27, 35, 48]
+print(binary_rec(data, 27, 0, len(data) - 1))`
+          },
+          {
+            title: "Cari semua kemunculan target (Linear Search)",
+            code: `def cari_semua(arr, target):
+    return [i for i, x in enumerate(arr) if x == target]
+
+print(cari_semua([4, 7, 4, 2, 4, 9], 4))`
+          }
+        ]
       },
       {
-        id: 5, color: "#f97316", title: "Insertion Sort, Quick Sort, dan Merge Sort",
-        complexity: "Merge/Quick avg: O(n log n)",
-        summary: "Insertion Sort menyisipkan elemen ke posisi tepat. Merge Sort O(n log n) stabil (divide & conquer). Quick Sort memakai pivot untuk partisi.",
-        notes: [
-          "Kompleksitas: Insertion O(n) best / O(n^2) worst; Merge O(n log n) waktu & O(n) ruang; Quick O(n log n) rata-rata, O(n^2) worst.",
-          "Kelebihan & keterbatasan: Merge Sort terjamin stabil; Quick Sort hemat memori jika partisi seimbang.",
-          "Penerapan nyata: Timsort (gabungan Insertion + Merge di Python), sorting eksternal, pengurutan katalog."
+        id: 5,
+        color: "#f97316",
+        title: "Insertion, Quick, dan Merge Sort",
+        subtitle: "Pengurutan sisip serta algoritma Divide & Conquer berkecepatan O(n log n)",
+        sections: [
+          {
+            heading: "Insertion Sort",
+            desc: "Menyisipkan elemen ke posisi yang tepat pada bagian kiri yang sudah terurut, mirip menyusun kartu remi di tangan.",
+            bullets: [
+              "Sangat cepat (<strong>O(n)</strong>) jika data sudah hampir terurut",
+              "Kompleksitas terburuk <strong>O(n²)</strong>, stabil, dan <em>in-place</em>"
+            ],
+            code: `def insertion_sort(arr):
+    a = arr[:]
+    for i in range(1, len(a)):
+        key = a[i]
+        j = i - 1
+        while j >= 0 and a[j] > key:
+            a[j + 1] = a[j]
+            j -= 1
+        a[j + 1] = key
+    return a`
+          },
+          {
+            heading: "Merge Sort & Quick Sort",
+            desc: "Keduanya memakai strategi <strong>Divide &amp; Conquer</strong>: membagi masalah besar menjadi sub-masalah kecil secara rekursif.",
+            bullets: [
+              "<strong>Merge Sort</strong>: selalu <strong>O(n log n)</strong> dan stabil, tetapi butuh memori tambahan <strong>O(n)</strong>",
+              "<strong>Quick Sort</strong>: memilih <strong>pivot</strong> untuk mempartisi elemen kecil dan besar; rata-rata <strong>O(n log n)</strong>, terburuk <strong>O(n²)</strong>"
+            ],
+            code: `def merge_sort(arr):
+    if len(arr) <= 1: return arr
+    mid = len(arr) // 2
+    L, R = merge_sort(arr[:mid]), merge_sort(arr[mid:])
+    res, i, j = [], 0, 0
+    while i < len(L) and j < len(R):
+        if L[i] <= R[j]: res.append(L[i]); i += 1
+        else: res.append(R[j]); j += 1
+    return res + L[i:] + R[j:]
+
+def quick_sort(arr):
+    if len(arr) <= 1: return arr
+    pivot = arr[len(arr) // 2]
+    kiri = [x for x in arr if x < pivot]
+    tengah = [x for x in arr if x == pivot]
+    kanan = [x for x in arr if x > pivot]
+    return quick_sort(kiri) + tengah + quick_sort(kanan)`
+          }
         ],
-        code: `def insertion_sort(arr):\n    a = arr[:]\n    for i in range(1, len(a)):\n        key, j = a[i], i - 1\n        while j >= 0 and a[j] > key:\n            a[j + 1] = a[j]; j -= 1\n        a[j + 1] = key\n    return a\n\nprint(insertion_sort([5, 3, 4]))`,
-        trace: "3 digeser ke depan 5 -> [3, 5, 4], lalu 4 disisipkan di antara 3 dan 5 -> [3, 4, 5].",
-        q: "Sorting mana yang menggunakan prinsip pivot?",
-        a: "Quick Sort."
+        latihan: [
+          { q: "1. Algoritma yang memilih elemen pivot untuk partisi adalah?", a: "Quick Sort" },
+          { q: "2. Algoritma O(n log n) yang selalu stabil di semua kasus adalah?", a: "Merge Sort" },
+          { q: "3. Insertion Sort pada [8, 3, 5]: isi array setelah menyisipkan angka 3?", a: "[3, 8, 5]" },
+          { q: "4. Kapan Quick Sort mengalami worst case O(n²)?", a: "Saat pivot selalu elemen terkecil/terbesar (data sudah terurut)" }
+        ],
+        programNote: "Menggunakan insertion_sort, merge_sort, dan quick_sort di atas.",
+        programs: [
+          {
+            title: "Urutkan daftar nilai mahasiswa dengan Merge Sort",
+            code: `nilai = [78, 92, 65, 88, 70, 95]
+print("Terurut:", merge_sort(nilai))`
+          },
+          {
+            title: "Cari median array dengan Quick Sort",
+            code: `def median(arr):
+    s = quick_sort(arr)
+    n = len(s)
+    return s[n // 2] if n % 2 == 1 else (s[n // 2 - 1] + s[n // 2]) / 2
+
+print(median([40, 10, 50, 20, 30]))`
+          }
+        ]
       },
       {
-        id: 6, color: "#ec4899", title: "Hashing",
-        complexity: "Rata-rata: O(1) | Terburuk: O(n)",
-        summary: "Memetakan key ke indeks tabel lewat fungsi hash (mis. modulo m), rata-rata O(1). Collision ditangani dengan chaining atau open addressing.",
-        notes: [
-          "Kompleksitas: O(1) rata-rata untuk insert/search/delete; load factor tinggi memicu collision dan rehashing.",
-          "Kelebihan & keterbatasan: lookup sangat cepat, namun urutan data tidak terjaga dan butuh fungsi hash yang baik.",
-          "Penerapan nyata: dictionary/map, cache, deduplikasi data, indeks basis data."
+        id: 6,
+        color: "#ec4899",
+        title: "Hashing & Hash Table",
+        subtitle: "Pemetaan key ke indeks tabel O(1) dan penanganan collision",
+        sections: [
+          {
+            heading: "Fungsi Hash & Collision",
+            desc: "Fungsi hash mengubah <strong>key</strong> menjadi indeks slot pada array (<code class='inline'>h(k) = k mod m</code>). Jika dua key menghasilkan indeks yang sama, terjadi <strong>collision</strong>.",
+            bullets: [
+              "<strong>Separate Chaining</strong>: tiap slot menyimpan list/linked list untuk menampung key yang bertabrakan",
+              "<strong>Open Addressing (Linear Probing)</strong>: mencari slot kosong berikutnya <code class='inline'>(idx + i) mod m</code>",
+              "<strong>Load Factor</strong> (<code class='inline'>α = n / m</code>): rasio kepadatan tabel yang memicu <em>rehashing</em> jika terlalu penuh"
+            ],
+            code: `class HashTable:
+    def __init__(self, size=7):
+        self.size = size
+        self.buckets = [[] for _ in range(size)]
+
+    def _hash(self, key):
+        return sum(ord(c) for c in str(key)) % self.size
+
+    def insert(self, key, val):
+        idx = self._hash(key)
+        for i, (k, _) in enumerate(self.buckets[idx]):
+            if k == key:
+                self.buckets[idx][i] = (key, val)
+                return
+        self.buckets[idx].append((key, val))
+
+    def get(self, key):
+        idx = self._hash(key)
+        for k, v in self.buckets[idx]:
+            if k == key: return v
+        return None`
+          }
         ],
-        code: `def hash_insert(table, key):\n    idx = sum(ord(c) for c in key) % len(table)\n    table[idx].append(key)\n    return idx\n\ntable = [[] for _ in range(7)]\nfor k in ["NIM01", "NIM02", "NIM08"]:\n    hash_insert(table, k)\nprint(table)`,
-        trace: "Nilai ASCII tiap karakter dijumlahkan lalu di-modulo 7 untuk menentukan bucket tempat key disimpan.",
-        q: "Jika ukuran tabel 7 dan fungsi hash x % 7, berapa indeks untuk x = 15?",
-        a: "1 (15 % 7 = 1)."
+        latihan: [
+          { q: "1. Dengan h(x) = x mod 7, key = 23 masuk ke slot indeks berapa?", a: "2 (23 mod 7 = 2)" },
+          { q: "2. Kondisi dua key berbeda menghasilkan indeks hash yang sama disebut?", a: "Collision" },
+          { q: "3. Metode mengatasi collision dengan menyimpan list di setiap slot adalah?", a: "Separate Chaining" },
+          { q: "4. Kompleksitas waktu rata-rata pencarian pada Hash Table?", a: "O(1)" }
+        ],
+        programNote: "Menggunakan class HashTable di atas.",
+        programs: [
+          {
+            title: "Simpan dan cari data NIM mahasiswa",
+            code: `ht = HashTable(7)
+ht.insert("240411100075", "Javier")
+ht.insert("240411100232", "Aminul")
+ht.insert("240411100225", "Rizqon")
+print(ht.get("240411100075"))`
+          },
+          {
+            title: "Linear Probing sederhana (mod 7)",
+            code: `def insert_linear(table, key):
+    m = len(table)
+    idx = key % m
+    while table[idx] is not None:
+        idx = (idx + 1) % m
+    table[idx] = key
+
+t = [None] * 7
+for x in [10, 17, 24]: insert_linear(t, x)
+print(t)`
+          }
+        ]
       },
       {
-        id: 7, color: "#3b82f6", title: "Linked List",
-        complexity: "Insert/Delete head: O(1) | Akses: O(n)",
-        summary: "Struktur data dinamis berbasis node & pointer. Insert/delete di head cepat O(1) tanpa menggeser seluruh elemen.",
-        notes: [
-          "Kompleksitas: O(1) insert/delete di head (bila pointer tersedia); O(n) pencarian dan akses indeks ke-k.",
-          "Kelebihan & keterbatasan: ukuran dinamis tanpa realokasi besar, tetapi ada overhead memori pointer & cache locality lebih rendah.",
-          "Penerapan nyata: implementasi bucket chaining pada hash table, playlist, alokasi memori dinamis."
+        id: 7,
+        color: "#3b82f6",
+        title: "Linked List",
+        subtitle: "Struktur data dinamis berbasis Node dan pointer referensi",
+        sections: [
+          {
+            heading: "Singly Linked List",
+            desc: "Setiap <strong>Node</strong> menyimpan <code class='inline'>data</code> dan pointer <code class='inline'>next</code> yang menunjuk node berikutnya. Node pertama disebut <strong>head</strong>, dan node terakhir menunjuk ke <code class='inline'>None</code>.",
+            bullets: [
+              "<code class='inline'>prepend(x)</code> menambah node di depan dalam waktu <strong>O(1)</strong>",
+              "<code class='inline'>append(x)</code> menelusuri hingga node terakhir lalu menyambungkan node baru (<strong>O(n)</strong>)",
+              "<code class='inline'>delete(x)</code> melepas node dengan memindahkan pointer <code class='inline'>next</code> node sebelumnya"
+            ],
+            code: `class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+
+    def prepend(self, data):
+        baru = Node(data)
+        baru.next = self.head
+        self.head = baru
+
+    def append(self, data):
+        baru = Node(data)
+        if not self.head:
+            self.head = baru
+            return
+        cur = self.head
+        while cur.next:
+            cur = cur.next
+        cur.next = baru
+
+    def to_list(self):
+        out, cur = [], self.head
+        while cur:
+            out.append(cur.data)
+            cur = cur.next
+        return out`
+          }
         ],
-        code: `class Node:\n    def __init__(self, data, nxt=None):\n        self.data, self.next = data, nxt\n\nhead = Node(10, Node(20, Node(30)))\ncur, vals = head, []\nwhile cur:\n    vals.append(cur.data); cur = cur.next\nprint(vals)`,
-        trace: "Penelusuran dimulai dari head (10) -> 20 -> 30 -> None, menghasilkan [10, 20, 30].",
-        q: "Apa penanda akhir pada singly linked list?",
-        a: "Pointer next bernilai None / null."
+        latihan: [
+          { q: "1. Dua komponen utama dalam sebuah Node Singly Linked List adalah?", a: "Data dan pointer next" },
+          { q: "2. Pointer next pada node terakhir bernilai?", a: "None / null" },
+          { q: "3. Kompleksitas menambah node baru di posisi head?", a: "O(1)" },
+          { q: "4. Perbedaan Doubly Linked List dibanding Singly Linked List?", a: "Punya dua pointer: prev dan next (bisa maju-mundur)" }
+        ],
+        programNote: "Menggunakan class Node dan LinkedList di atas.",
+        programs: [
+          {
+            title: "Tambah data di depan dan belakang lalu tampilkan",
+            code: `ll = LinkedList()
+ll.append(20)
+ll.append(30)
+ll.prepend(10)
+print(ll.to_list())`
+          },
+          {
+            title: "Membalik arah Singly Linked List (Reverse)",
+            code: `def reverse_ll(ll):
+    prev, cur = None, ll.head
+    while cur:
+        nxt = cur.next
+        cur.next = prev
+        prev = cur
+        cur = nxt
+    ll.head = prev
+
+reverse_ll(ll)
+print(ll.to_list())`
+          }
+        ]
       },
       {
-        id: 8, color: "#84cc16", title: "Tree",
-        complexity: "BST avg: O(log n) | Skewed: O(n)",
-        summary: "Struktur hierarkis dengan root, parent, child, dan leaf. Pada BST, traversal Inorder menghasilkan urutan naik.",
-        notes: [
-          "Kompleksitas: O(h) untuk operasi BST (h = tinggi pohon); pohon tidak seimbang bisa merosot ke O(n).",
-          "Kelebihan & keterbatasan: mendukung pencarian terurut & rentang, tetapi butuh balancing (AVL/Red-Black) untuk performa konsisten.",
-          "Penerapan nyata: sistem direktori folder, DOM HTML, indeks B-Tree pada database."
+        id: 8,
+        color: "#84cc16",
+        title: "Tree & Binary Search Tree (BST)",
+        subtitle: "Struktur hierarkis non-linear dan traversal Preorder, Inorder, Postorder",
+        sections: [
+          {
+            heading: "Binary Search Tree (BST)",
+            desc: "Pohon biner terurut dengan aturan: semua nilai di <strong>sub-pohon kiri</strong> lebih kecil dari root, dan semua nilai di <strong>sub-pohon kanan</strong> lebih besar atau sama dengan root.",
+            bullets: [
+              "<strong>Root</strong>: simpul puncak pohon; <strong>Leaf</strong>: simpul tanpa anak",
+              "<strong>Inorder</strong> (Kiri - Root - Kanan): menghasilkan data terurut menaik",
+              "<strong>Preorder</strong> (Root - Kiri - Kanan) &amp; <strong>Postorder</strong> (Kiri - Kanan - Root)"
+            ],
+            code: `class TreeNode:
+    def __init__(self, val):
+        self.val = val
+        self.left = None
+        self.right = None
+
+def insert_bst(root, val):
+    if root is None:
+        return TreeNode(val)
+    if val < root.val:
+        root.left = insert_bst(root.left, val)
+    else:
+        root.right = insert_bst(root.right, val)
+    return root
+
+def inorder(root):
+    return inorder(root.left) + [root.val] + inorder(root.right) if root else []
+
+def preorder(root):
+    return [root.val] + preorder(root.left) + preorder(root.right) if root else []
+
+def postorder(root):
+    return postorder(root.left) + postorder(root.right) + [root.val] if root else []`
+          }
         ],
-        code: `class TreeNode:\n    def __init__(self, val):\n        self.val, self.left, self.right = val, None, None\n\ndef insert_bst(root, val):\n    if not root: return TreeNode(val)\n    if val < root.val: root.left = insert_bst(root.left, val)\n    else: root.right = insert_bst(root.right, val)\n    return root\n\ndef inorder(root):\n    return inorder(root.left) + [root.val] + inorder(root.right) if root else []`,
-        trace: "Nilai lebih kecil dari root masuk kiri, lebih besar ke kanan; Inorder mencetak terurut naik.",
-        q: "Node yang tidak memiliki anak disebut apa?",
-        a: "Leaf (daun)."
+        latihan: [
+          { q: "1. Simpul pada Tree yang tidak memiliki child disebut?", a: "Leaf (daun)" },
+          { q: "2. Traversal BST yang menghasilkan urutan data ascending adalah?", a: "Inorder" },
+          { q: "3. Root = 50, dimasukkan 30 lalu 70. Di mana posisi angka 30?", a: "Anak kiri (left child) dari 50" },
+          { q: "4. Kompleksitas pencarian rata-rata pada BST seimbang?", a: "O(log n)" }
+        ],
+        programNote: "Menggunakan TreeNode dan fungsi traversal BST di atas.",
+        programs: [
+          {
+            title: "Bangun BST dan cetak 3 jenis traversal",
+            code: `root = None
+for v in [50, 30, 70, 20, 40, 60, 80]:
+    root = insert_bst(root, v)
+print("Inorder  :", inorder(root))
+print("Preorder :", preorder(root))
+print("Postorder:", postorder(root))`
+          },
+          {
+            title: "Hitung tinggi (height) pohon biner",
+            code: `def height(root):
+    if not root: return 0
+    return 1 + max(height(root.left), height(root.right))
+
+print("Tinggi BST:", height(root))`
+          }
+        ]
       },
       {
-        id: 9, color: "#eab308", title: "Graph",
-        complexity: "BFS/DFS: O(V + E)",
-        summary: "Kumpulan vertex dan edge (berarah/tidak berarah). BFS memakai queue untuk penelusuran level/jarak terdekat; DFS memakai stack/rekursi.",
-        notes: [
-          "Kompleksitas: O(V + E) dengan adjacency list; adjacency matrix memakan ruang O(V^2).",
-          "Kelebihan & keterbatasan: sangat ekspresif untuk relasi kompleks, namun traversal perlu visited set agar tidak terjadi infinite loop pada cycle.",
-          "Penerapan nyata: rute peta & navigasi (Dijkstra/BFS), jejaring sosial, dependensi paket."
+        id: 9,
+        color: "#eab308",
+        title: "Graph (BFS & DFS)",
+        subtitle: "Representasi jaringan simpul-sisi dan algoritma penelusuran graf",
+        sections: [
+          {
+            heading: "Representasi & Traversal Graph",
+            desc: "Graph terdiri dari himpunan <strong>Vertex (V)</strong> dan <strong>Edge (E)</strong>. Dapat berupa <em>directed</em> (berarah) atau <em>undirected</em>, serta berbobot (<em>weighted</em>).",
+            bullets: [
+              "<strong>Adjacency List</strong>: menyimpan daftar tetangga tiap simpul (hemat memori O(V + E))",
+              "<strong>BFS (Breadth-First Search)</strong>: menelusuri melebar per level memakai <strong>Queue</strong>; cocok mencari jalur terpendek tanpa bobot",
+              "<strong>DFS (Depth-First Search)</strong>: menelusuri sedalam mungkin memakai <strong>Stack</strong> / rekursi"
+            ],
+            code: `from collections import deque
+
+def bfs(graph, start):
+    visited = {start}
+    q = deque([start])
+    order = []
+    while q:
+        u = q.popleft()
+        order.append(u)
+        for v in graph.get(u, []):
+            if v not in visited:
+                visited.add(v)
+                q.append(v)
+    return order
+
+def dfs(graph, start, visited=None):
+    if visited is None: visited = set()
+    visited.add(start)
+    order = [start]
+    for v in graph.get(start, []):
+        if v not in visited:
+            order.extend(dfs(graph, v, visited))
+    return order`
+          }
         ],
-        code: `from collections import deque\n\ndef bfs(graph, start):\n    visited, q, order = {start}, deque([start]), []\n    while q:\n        u = q.popleft(); order.append(u)\n        for v in graph.get(u, []):\n            if v not in visited:\n                visited.add(v); q.append(v)\n    return order\n\ng = {"A": ["B", "C"], "B": ["D"], "C": ["D"], "D": []}\nprint(bfs(g, "A"))`,
-        trace: "Mulai dari 'A' -> kunjungi 'B' dan 'C' -> ambil 'B' -> kunjungi 'D' -> ['A', 'B', 'C', 'D'].",
-        q: "Struktur data apa yang dipakai BFS untuk antrean kunjungan?",
-        a: "Queue (FIFO)."
+        latihan: [
+          { q: "1. Struktur data antrean yang digunakan oleh BFS adalah?", a: "Queue (FIFO)" },
+          { q: "2. Struktur data yang mendasari traversal DFS adalah?", a: "Stack (atau rekursi)" },
+          { q: "3. Mengapa BFS dan DFS membutuhkan himpunan visited?", a: "Mencegah kunjungan berulang / infinite loop pada graf bersiklus (cycle)" },
+          { q: "4. Kompleksitas waktu BFS dan DFS dengan Adjacency List?", a: "O(V + E)" }
+        ],
+        programNote: "Menggunakan fungsi bfs dan dfs di atas.",
+        programs: [
+          {
+            title: "Jalankan BFS dan DFS pada graf tak berarah",
+            code: `graf = {
+    "A": ["B", "C"],
+    "B": ["A", "D", "E"],
+    "C": ["A", "F"],
+    "D": ["B"],
+    "E": ["B", "F"],
+    "F": ["C", "E"]
+}
+print("BFS:", bfs(graf, "A"))
+print("DFS:", dfs(graf, "A"))`
+          },
+          {
+            title: "Cari jarak terpendek (jumlah langkah) dengan BFS",
+            code: `def jarak_terpendek(graph, start, goal):
+    visited = {start}
+    q = deque([(start, 0)])
+    while q:
+        u, dist = q.popleft()
+        if u == goal: return dist
+        for v in graph.get(u, []):
+            if v not in visited:
+                visited.add(v)
+                q.append((v, dist + 1))
+    return -1
+
+print("Jarak A ke F:", jarak_terpendek(graf, "A", "F"))`
+          }
+        ]
       }
     ];
 
-    document.getElementById("nama-kelompok").textContent = NAMA_KELOMPOK;
     document.getElementById("anggota-list").innerHTML =
       ANGGOTA_KELOMPOK.map(n => `<li>${n}</li>`).join("");
 
@@ -383,27 +997,80 @@
       <button class="topic-btn" style="--c:${m.color}" onclick="openTopic(${m.id})">
         <div class="num">MATERI ${m.id}</div>
         <div class="title">${m.title}</div>
-        <div class="meta">${m.complexity}</div>
+        <div class="meta">${m.sections.length} Sub-materi • ${m.latihan.length} Latihan • ${m.programs.length} Program</div>
       </button>
     `).join("");
 
-    function openTopic(id) {
-      const m = MATERI.find(x => x.id === id);
-      document.getElementById("modal-title").textContent = `${m.id}. ${m.title}`;
-      document.getElementById("modal-summary").textContent = m.summary;
-      document.getElementById("modal-notes").innerHTML =
-        (m.notes || []).map(note => `<li>${note}</li>`).join("");
-      document.getElementById("modal-code").textContent = m.code;
-      document.getElementById("modal-trace").textContent = m.trace;
-      document.getElementById("modal-quiz").innerHTML = `
-        <details>
-          <summary>${m.q}</summary>
-          <p style="margin:8px 0 0;">Jawaban: <strong>${m.a}</strong></p>
-        </details>
-      `;
-      document.getElementById("modal").classList.add("open");
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
-    function closeModal() { document.getElementById("modal").classList.remove("open"); }
+
+    function openTopic(id) {
+      const idx = MATERI.findIndex(x => x.id === id);
+      const m = MATERI[idx];
+      const prev = idx > 0 ? MATERI[idx - 1] : null;
+      const next = idx < MATERI.length - 1 ? MATERI[idx + 1] : null;
+
+      const sectionsHtml = m.sections.map(sec => `
+        <h2 class="sec-title">${sec.heading}</h2>
+        <p>${sec.desc}</p>
+        <ul class="bullet-list">
+          ${sec.bullets.map(b => `<li>${b}</li>`).join("")}
+        </ul>
+        <pre>${escapeHtml(sec.code)}</pre>
+      `).join("");
+
+      const latihanHtml = m.latihan.map(item => `
+        <div class="quiz-item">
+          <div class="quiz-q">${item.q}</div>
+          <details>
+            <summary>Lihat jawaban</summary>
+            <p style="margin:8px 0 0;">${item.a}</p>
+          </details>
+        </div>
+      `).join("");
+
+      const programsHtml = m.programs.map(p => `
+        <div class="prog-title">${p.title}</div>
+        <details>
+          <summary>Lihat jawaban</summary>
+          <pre>${escapeHtml(p.code)}</pre>
+        </details>
+      `).join("");
+
+      const reader = document.getElementById("reader-view");
+      reader.innerHTML = `
+        <div class="lesson-banner">
+          <h1>${m.id}. ${m.title}</h1>
+          <p>${m.subtitle}</p>
+        </div>
+        ${sectionsHtml}
+        <h2 class="sec-title">Soal latihan</h2>
+        ${latihanHtml}
+        <h2 class="sec-title">Soal program</h2>
+        <p class="muted">${m.programNote}</p>
+        ${programsHtml}
+        <div class="lesson-footer">
+          <div>
+            ${prev ? `<button class="nav-pill" onclick="openTopic(${prev.id})">← ${prev.title}</button>` : ""}
+          </div>
+          <button class="nav-pill" onclick="backHome()">Daftar materi</button>
+          <div>
+            ${next ? `<button class="nav-pill" onclick="openTopic(${next.id})">${next.title} →</button>` : ""}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("home-view").classList.add("hidden");
+      reader.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backHome() {
+      document.getElementById("reader-view").classList.remove("active");
+      document.getElementById("home-view").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
     function downloadSelf() {
       const blob = new Blob([document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
